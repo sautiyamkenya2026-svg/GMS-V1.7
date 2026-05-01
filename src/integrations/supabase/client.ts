@@ -2,7 +2,13 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const supabaseUrl = 'https://xdlkjivuhzoonrexshjj.supabase.co';
-const supabaseKey = process.env.SUPABASE_KEY;
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL ?? 'https://xdlkjivuhzoonrexshjj.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? 'sb_publishable_2nrpRAXIvEAXjq4d1g7Ddg_XHPl4Upk';
 
-export const supabase = createClient<Database>(supabaseUrl, supabaseKey);
+export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+	auth: {
+		storage: localStorage,
+		persistSession: true,
+		autoRefreshToken: true,
+	},
+});
